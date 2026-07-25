@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Sosmed</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#050816;
+    color:white;
+    overflow-x:hidden;
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+header{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    padding:20px 8%;
+    background:rgba(0,0,0,0.3);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    text-align:center;
+    padding:0 20px;
+}
+
+.hero h1{
+    font-size:70px;
+    max-width:900px;
+    line-height:1.1;
+
+    background:linear-gradient(
+        90deg,
+        #00f0ff,
+        #ff00f7,
+        #00ff88
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    animation:glow 4s infinite alternate;
+}
+
+.hero button{
+    margin-top:35px;
+    padding:18px 50px;
+    border:none;
+    border-radius:40px;
+    font-size:18px;
+    cursor:pointer;
+    color:white;
+
+    background:linear-gradient(
+        90deg,
+        #00f0ff,
+        #ff00f7
+    );
+
+    box-shadow:0 0 25px rgba(0,255,255,0.5);
+
+    transition:0.4s;
+}
+
+.hero button:hover{
+    transform:scale(1.1);
+
+    box-shadow:
+        0 0 40px rgba(255,0,247,0.8);
+}
+
+@keyframes glow{
+
+    from{
+        filter:drop-shadow(0 0 10px #00f0ff);
+    }
+
+    to{
+        filter:drop-shadow(0 0 30px #ff00f7);
+    }
+
+}
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:45px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<header>
+</header>
+
+
+<section class="hero">
+
+    <h1>MY SOSMED</h1>
+
+    <button onclick="window.location.href='sosmed.html'">
+        CLICK HERE
+    </button>
+
+</section>
+
+
+<script>
+
+const canvas = document.getElementById('bg');
+const ctx = canvas.getContext('2d');
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i=0;i<120;i++){
+
+    particles.push({
+
+        x:Math.random()*canvas.width,
+
+        y:Math.random()*canvas.height,
+
+        r:Math.random()*3+1,
+
+        dx:(Math.random()-0.5)*1,
+
+        dy:(Math.random()-0.5)*1
+
+    });
+
+}
+
+function animate(){
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    particles.forEach(p=>{
+
+        ctx.beginPath();
+
+        ctx.arc(
+            p.x,
+            p.y,
+            p.r,
+            0,
+            Math.PI*2
+        );
+
+        ctx.fillStyle=
+        'rgba(0,255,255,0.7)';
+
+        ctx.fill();
+
+        p.x += p.dx;
+        p.y += p.dy;
+
+        if(
+            p.x < 0 ||
+            p.x > canvas.width
+        ){
+
+            p.dx *= -1;
+
+        }
+
+        if(
+            p.y < 0 ||
+            p.y > canvas.height
+        ){
+
+            p.dy *= -1;
+
+        }
+
+    });
+
+    requestAnimationFrame(animate);
+
+}
+
+animate();
+
+
+window.addEventListener(
+    'resize',
+    ()=>{
+
+        canvas.width=
+        window.innerWidth;
+
+        canvas.height=
+        window.innerHeight;
+
+    }
+);
+
+</script>
+
+</body>
+</html>
